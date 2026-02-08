@@ -1,0 +1,143 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Classement - {{ combat.title }}{% endblock %}
+
+{% block body %}
+<div class="neural-background"></div>
+<div class="geometric-shapes">
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+</div>
+
+<div style="padding: 140px 40px 80px; max-width: 1200px; margin: 0 auto;">
+    
+    <a href="{{ path('student_combat_list') }}" 
+       class="cta-button secondary" 
+       style="display: inline-block; text-decoration: none; margin-bottom: 40px;">
+        ← Retour aux combats
+    </a>
+
+    <div class="glass-strong" style="padding: 40px;">
+        <div style="text-align: center; margin-bottom: 40px;">
+            <h1 style="color: #34eb89; margin-bottom: 10px; font-size: 2.5rem;">
+                🏆 Classement Final
+            </h1>
+            <p style="color: #e0a3ff; font-size: 1.5rem; margin: 0;">{{ combat.title }}</p>
+        </div>
+
+        <div style="display: flex; gap: 12px; justify-content: center; margin-bottom: 40px;">
+            <span style="background: linear-gradient(45deg, #e0a3ff, #ff69b4); color: #000; padding: 8px 16px; border-radius: 20px; font-weight: 600;">
+                {{ combat.language }}
+            </span>
+            <span style="background: rgba(255, 255, 255, 0.1); color: #fff; padding: 8px 16px; border-radius: 20px;">
+                {{ participants|length }} participants
+            </span>
+        </div>
+
+        {% if participants|length > 0 %}
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+                {% for participant in participants %}
+                    <div class="glass" style="padding: 25px; 
+                        {% if loop.index == 1 %}border-color: rgba(255, 215, 0, 0.5); background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 140, 0, 0.05));
+                        {% elseif loop.index == 2 %}border-color: rgba(192, 192, 192, 0.5); background: linear-gradient(135deg, rgba(192, 192, 192, 0.1), rgba(128, 128, 128, 0.05));
+                        {% elseif loop.index == 3 %}border-color: rgba(205, 127, 50, 0.5); background: linear-gradient(135deg, rgba(205, 127, 50, 0.1), rgba(184, 115, 51, 0.05));
+                        {% endif %}
+                        {% if combat.winnerId == participant.userId %}border: 2px solid #34eb89; box-shadow: 0 0 20px rgba(52, 235, 137, 0.3);{% endif %}">
+                        
+                        <div style="display: flex; align-items: center; gap: 20px;">
+                            <div style="font-size: 2.5rem; min-width: 60px; text-align: center;">
+                                {% if loop.index == 1 %}🥇
+                                {% elseif loop.index == 2 %}🥈
+                                {% elseif loop.index == 3 %}🥉
+                                {% else %}#{{ loop.index }}
+                                {% endif %}
+                            </div>
+                            
+                            <div style="flex: 1;">
+                                <div style="margin-bottom: 10px;">
+                                    <strong style="color: #ffffff; font-size: 1.3rem;">
+                                        Utilisateur #{{ participant.userId }}
+                                        {% if combat.winnerId == participant.userId %}
+                                            <span style="background: linear-gradient(45deg, #34eb89, #228B22); color: #000; padding: 4px 12px; border-radius: 15px; font-size: 0.8rem; margin-left: 10px; font-weight: 600;">
+                                                Gagnant
+                                            </span>
+                                        {% endif %}
+                                    </strong>
+                                </div>
+                                
+                                <div style="margin-bottom: 10px;">
+                                    <span style="background: 
+                                        {% if participant.status == 'joined' %}linear-gradient(45deg, #999, #666)
+                                        {% elseif participant.status == 'submitted' %}linear-gradient(45deg, #ffd700, #ff8c00)
+                                        {% elseif participant.status == 'evaluated' %}linear-gradient(45deg, #34eb89, #228B22)
+                                        {% endif %}; 
+                                        color: #000; padding: 4px 12px; border-radius: 15px; font-size: 0.85rem; font-weight: 600;">
+                                        {{ participant.status }}
+                                    </span>
+                                </div>
+                                
+                                {% if participant.score is not null %}
+                                    <div style="width: 100%; background: rgba(0, 0, 0, 0.3); border-radius: 20px; height: 30px; overflow: hidden; position: relative;">
+                                        <div style="width: {{ participant.score }}%; background: linear-gradient(45deg, 
+                                            {% if participant.score >= 80 %}#34eb89, #228B22
+                                            {% elseif participant.score >= 60 %}#ffd700, #ff8c00
+                                            {% else %}#e74c3c, #c0392b
+                                            {% endif %}); 
+                                            height: 100%; display: flex; align-items: center; justify-content: center; border-radius: 20px; transition: width 1s ease;">
+                                            <strong style="color: #000; font-size: 1rem;">{{ participant.score }}/100</strong>
+                                        </div>
+                                    </div>
+                                {% else %}
+                                    <span style="color: #999;">N/A</span>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        {# AI Remarks for top 3 #}
+                        {% if loop.index <= 3 and participant.aiRemarks %}
+                            <div style="margin-top: 15px; padding: 15px; background: rgba(0, 0, 0, 0.3); border-left: 3px solid #e0a3ff; border-radius: 8px;">
+                                <small style="color: #e0a3ff; font-weight: 600;">💬 Remarques IA:</small><br>
+                                <small style="color: #d1d1d1;">{{ participant.aiRemarks }}</small>
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div style="text-align: center; padding: 60px 20px;">
+                <p style="color: #999; font-size: 1.2rem;">
+                    Aucun participant n'a encore rejoint ce combat.
+                </p>
+            </div>
+        {% endif %}
+
+        {% if combat.winnerRemarks %}
+            <div class="glass" style="margin-top: 40px; padding: 30px; border-color: rgba(52, 235, 137, 0.4); background: linear-gradient(135deg, rgba(52, 235, 137, 0.1), rgba(34, 139, 34, 0.05));">
+                <h3 style="color: #34eb89; margin: 0 0 15px 0; font-size: 1.3rem;">
+                    🏆 Commentaires du Gagnant
+                </h3>
+                <p style="color: #d1d1d1; margin: 0; line-height: 1.7;">
+                    {{ combat.winnerRemarks }}
+                </p>
+            </div>
+        {% endif %}
+    </div>
+
+    {# Combat Info #}
+    <div class="glass" style="margin-top: 30px; padding: 30px;">
+        <h3 style="color: #e0a3ff; margin: 0 0 20px 0;">📋 Informations du Combat</h3>
+        <p style="color: #d1d1d1; margin-bottom: 10px;">
+            <strong>Sujet:</strong> {{ combat.description }}
+        </p>
+        <p style="color: #d1d1d1; margin-bottom: 10px;">
+            <strong>Début:</strong> {{ combat.startDate|date('d/m/Y à H:i') }}
+        </p>
+        {% if combat.endDate %}
+            <p style="color: #d1d1d1; margin: 0;">
+                <strong>Fin:</strong> {{ combat.endDate|date('d/m/Y à H:i') }}
+            </p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

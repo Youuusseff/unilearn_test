@@ -1,0 +1,179 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Combats Disponibles{% endblock %}
+
+{% block body %}
+<div class="neural-background"></div>
+<div class="geometric-shapes">
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+</div>
+<div class="neural-lines">
+    <div class="neural-line"></div>
+    <div class="neural-line"></div>
+    <div class="neural-line"></div>
+</div>
+
+<section class="hero" style="min-height: auto; padding: 180px 0 80px;">
+    <div class="hero-content" style="margin-top: 0;">
+        <div class="hero-subtitle">Arène de Code</div>
+        <h1>🎮 Combats Disponibles</h1>
+        <div class="hero-description">
+            <p>Choisissez votre combat et montrez vos compétences en programmation</p>
+        </div>
+    </div>
+</section>
+
+<div class="container" style="max-width: 1400px; margin: 0 auto; padding: 0 40px 120px;">
+    
+    {% for message in app.flashes('success') %}
+        <div class="glass" style="padding: 20px; margin-bottom: 30px; border-color: rgba(34, 139, 34, 0.4); background: rgba(34, 139, 34, 0.1);">
+            <strong>✓</strong> {{ message }}
+        </div>
+    {% endfor %}
+
+    {% for message in app.flashes('error') %}
+        <div class="glass" style="padding: 20px; margin-bottom: 30px; border-color: rgba(255, 0, 0, 0.4); background: rgba(255, 0, 0, 0.1);">
+            <strong>✗</strong> {{ message }}
+        </div>
+    {% endfor %}
+
+    {# Active Combats #}
+    <section style="margin-bottom: 100px;">
+        <h2 class="section-title" style="font-size: 2.5rem; margin-bottom: 60px; color: #e0a3ff;">
+            🔥 Combats Ouverts
+        </h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 40px;">
+            {% for combat in activeCombats %}
+                <div class="glass" style="padding: 0; overflow: hidden; transition: all 0.4s ease; position: relative;">
+                    <div style="background: linear-gradient(135deg, rgba(224, 163, 255, 0.2), rgba(255, 105, 180, 0.1)); padding: 25px; border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+                        <h3 style="color: #ffffff; margin: 0; font-size: 1.5rem;">{{ combat.title }}</h3>
+                    </div>
+                    
+                    <div style="padding: 30px;">
+                        <div style="display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;">
+                            <span style="background: linear-gradient(45deg, #e0a3ff, #ff69b4); color: #000; padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 600;">
+                                {{ combat.language }}
+                            </span>
+                            <span style="background: rgba(255, 255, 255, 0.1); color: #fff; padding: 6px 14px; border-radius: 20px; font-size: 0.85rem;">
+                                {{ combat.participants|length }}/{{ combat.maxParticipants }} joueurs
+                            </span>
+                        </div>
+                        
+                        <p style="color: #d1d1d1; line-height: 1.6; margin-bottom: 20px;">
+                            {{ combat.description }}
+                        </p>
+                        
+                        <div style="color: #999; font-size: 0.9rem; margin-bottom: 10px;">
+                            📅 Début: {{ combat.startDate|date('d/m/Y H:i') }}
+                        </div>
+                        
+                        {% if combat.durationHours %}
+                            <div style="color: #999; font-size: 0.9rem; margin-bottom: 20px;">
+                                ⏱️ Durée: {{ combat.durationHours }}h
+                            </div>
+                        {% endif %}
+                        
+                        <a href="{{ path('student_combat_view', {'id': combat.id}) }}" 
+                           class="cta-button" 
+                           style="display: block; text-align: center; margin-top: 20px; text-decoration: none;">
+                            Voir & Rejoindre →
+                        </a>
+                    </div>
+                </div>
+            {% else %}
+                <div class="glass" style="padding: 60px; text-align: center; grid-column: 1 / -1;">
+                    <p style="color: #e0a3ff; font-size: 1.2rem; margin: 0;">
+                        Aucun combat ouvert pour le moment. Revenez plus tard!
+                    </p>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    {# In Progress Combats #}
+    {% if inProgressCombats|length > 0 %}
+        <section style="margin-bottom: 100px;">
+            <h2 class="section-title" style="font-size: 2.5rem; margin-bottom: 60px; color: #ff69b4;">
+                ⚔️ Combats en Cours
+            </h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 40px;">
+                {% for combat in inProgressCombats %}
+                    <div class="glass" style="padding: 0; overflow: hidden; border-color: rgba(255, 105, 180, 0.3);">
+                        <div style="background: linear-gradient(135deg, rgba(255, 105, 180, 0.2), rgba(224, 163, 255, 0.1)); padding: 25px; border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+                            <h3 style="color: #ffffff; margin: 0; font-size: 1.5rem;">{{ combat.title }}</h3>
+                        </div>
+                        
+                        <div style="padding: 30px;">
+                            <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+                                <span style="background: linear-gradient(45deg, #ff69b4, #e0a3ff); color: #000; padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 600;">
+                                    {{ combat.language }}
+                                </span>
+                                <span style="background: rgba(255, 255, 255, 0.1); color: #fff; padding: 6px 14px; border-radius: 20px; font-size: 0.85rem;">
+                                    {{ combat.participants|length }} joueurs
+                                </span>
+                            </div>
+                            
+                            <p style="color: #d1d1d1; line-height: 1.6; margin-bottom: 20px;">
+                                {{ combat.description }}
+                            </p>
+                            
+                            <a href="{{ path('student_combat_view', {'id': combat.id}) }}" 
+                               class="cta-button secondary" 
+                               style="display: block; text-align: center; text-decoration: none;">
+                                Voir les détails
+                            </a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </section>
+    {% endif %}
+
+    {# Completed Combats #}
+    {% if completedCombats|length > 0 %}
+        <section>
+            <h2 class="section-title" style="font-size: 2.5rem; margin-bottom: 60px; color: #34eb89;">
+                🏆 Combats Terminés
+            </h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 40px;">
+                {% for combat in completedCombats %}
+                    <div class="glass" style="padding: 0; overflow: hidden; border-color: rgba(52, 235, 137, 0.3);">
+                        <div style="background: linear-gradient(135deg, rgba(52, 235, 137, 0.2), rgba(34, 139, 34, 0.1)); padding: 25px; border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+                            <h3 style="color: #ffffff; margin: 0; font-size: 1.5rem;">{{ combat.title }}</h3>
+                        </div>
+                        
+                        <div style="padding: 30px;">
+                            <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+                                <span style="background: linear-gradient(45deg, #34eb89, #228B22); color: #000; padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 600;">
+                                    {{ combat.language }}
+                                </span>
+                            </div>
+                            
+                            <p style="color: #d1d1d1; line-height: 1.6; margin-bottom: 20px;">
+                                {{ combat.description }}
+                            </p>
+                            
+                            {% if combat.winnerId %}
+                                <div style="color: #34eb89; margin-bottom: 20px; display: flex; align-items: center; gap: 8px;">
+                                    <span style="font-size: 1.5rem;">🏆</span>
+                                    <span>Gagnant: Utilisateur #{{ combat.winnerId }}</span>
+                                </div>
+                            {% endif %}
+                            
+                            <a href="{{ path('student_combat_leaderboard', {'id': combat.id}) }}" 
+                               class="cta-button" 
+                               style="display: block; text-align: center; background: linear-gradient(45deg, #34eb89, #228B22); text-decoration: none;">
+                                Voir le classement
+                            </a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </section>
+    {% endif %}
+</div>
+{% endblock %}

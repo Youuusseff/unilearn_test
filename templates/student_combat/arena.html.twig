@@ -1,0 +1,203 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Arena - {{ combat.title }}{% endblock %}
+
+{% block body %}
+<div class="neural-background"></div>
+<div class="geometric-shapes">
+    <div class="shape"></div>
+    <div class="shape"></div>
+</div>
+
+<div style="padding: 100px 0 0; min-height: 100vh;">
+    
+    <div style="max-width: 1600px; margin: 0 auto; padding: 0 20px 40px;">
+        
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+            <h1 style="color: #e0a3ff; font-size: 2rem; margin: 0;">
+                ⚔️ {{ combat.title }} - Arena
+            </h1>
+            <a href="{{ path('student_combat_view', {'id': combat.id}) }}" 
+               class="cta-button secondary" 
+               style="text-decoration: none;">
+                ← Retour
+            </a>
+        </div>
+
+        {% for message in app.flashes('success') %}
+            <div class="glass" style="padding: 20px; margin-bottom: 20px; border-color: rgba(34, 139, 34, 0.4); background: rgba(34, 139, 34, 0.1);">
+                {{ message }}
+            </div>
+        {% endfor %}
+
+        {% for message in app.flashes('error') %}
+            <div class="glass" style="padding: 20px; margin-bottom: 20px; border-color: rgba(255, 0, 0, 0.4); background: rgba(255, 0, 0, 0.1);">
+                {{ message }}
+            </div>
+        {% endfor %}
+
+        <div style="display: grid; grid-template-columns: 350px 1fr; gap: 30px;">
+            
+            {# Left Panel #}
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+                
+                {# Project Description #}
+                <div class="glass-strong" style="padding: 25px;">
+                    <h3 style="color: #e0a3ff; margin: 0 0 15px 0; font-size: 1.2rem;">
+                        📋 Sujet du Projet
+                    </h3>
+                    <div style="display: flex; gap: 8px; margin-bottom: 15px;">
+                        <span style="background: linear-gradient(45deg, #e0a3ff, #ff69b4); color: #000; padding: 4px 10px; border-radius: 15px; font-size: 0.8rem; font-weight: 600;">
+                            {{ combat.language }}
+                        </span>
+                        {% if combat.durationHours %}
+                            <span style="background: rgba(255, 255, 255, 0.1); color: #ffd700; padding: 4px 10px; border-radius: 15px; font-size: 0.8rem;">
+                                {{ combat.durationHours }}h
+                            </span>
+                        {% endif %}
+                    </div>
+                    <div style="max-height: 300px; overflow-y: auto;">
+                        <pre style="color: #d1d1d1; white-space: pre-wrap; margin: 0; font-family: 'Courier New', monospace; font-size: 0.85rem; line-height: 1.5;">{{ combat.projectSubject }}</pre>
+                    </div>
+                </div>
+
+                {# User Status #}
+                <div class="glass" style="padding: 20px;">
+                    <h3 style="color: #ffffff; margin: 0 0 15px 0; font-size: 1.1rem;">
+                        👤 Votre Statut
+                    </h3>
+                    <p style="color: #d1d1d1; margin-bottom: 10px;">
+                        <strong>Statut:</strong> 
+                        <span style="background: 
+                            {% if participant.status == 'joined' %}linear-gradient(45deg, #3498db, #2980b9)
+                            {% elseif participant.status == 'submitted' %}linear-gradient(45deg, #34eb89, #228B22)
+                            {% elseif participant.status == 'evaluated' %}linear-gradient(45deg, #e0a3ff, #ff69b4)
+                            {% endif %}; 
+                            color: #000; padding: 4px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: 600;">
+                            {{ participant.status }}
+                        </span>
+                    </p>
+                    {% if participant.score is not null %}
+                        <p style="color: #d1d1d1; margin-bottom: 10px;">
+                            <strong>Score:</strong> {{ participant.score }}/100
+                        </p>
+                    {% endif %}
+                    <p style="color: #999; font-size: 0.85rem; margin: 0;">
+                        Rejoint le {{ participant.joinedAt|date('d/m/Y à H:i') }}
+                    </p>
+                </div>
+
+                {# Submission History #}
+                {% if submissions|length > 0 %}
+                    <div class="glass" style="padding: 20px;">
+                        <h3 style="color: #ffffff; margin: 0 0 15px 0; font-size: 1.1rem;">
+                            📝 Historique ({{ submissions|length }})
+                        </h3>
+                        <div style="max-height: 250px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;">
+                            {% for submission in submissions %}
+                                <div style="background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px; padding: 12px;">
+                                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
+                                        <span style="color: #e0a3ff; font-size: 0.85rem; font-weight: 600;">
+                                            {{ submission.fileName }}
+                                        </span>
+                                        {% if submission.isLatest %}
+                                            <span style="background: linear-gradient(45deg, #34eb89, #228B22); color: #000; padding: 2px 8px; border-radius: 10px; font-size: 0.7rem; font-weight: 600;">
+                                                Latest
+                                            </span>
+                                        {% endif %}
+                                    </div>
+                                    <small style="color: #999;">
+                                        {{ submission.submittedAt|date('d/m H:i') }}
+                                    </small>
+                                    {% if submission.qualityScore is not null %}
+                                        <div style="margin-top: 5px;">
+                                            <small style="color: #d1d1d1;">
+                                                Qualité: {{ submission.qualityScore }}/100
+                                            </small>
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+
+            {# Right Panel - Code Editor #}
+            <div class="glass-strong" style="padding: 0; overflow: hidden;">
+                <div style="background: linear-gradient(135deg, rgba(0, 0, 0, 0.8), rgba(224, 163, 255, 0.1)); padding: 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+                    <h2 style="color: #ffffff; margin: 0; font-size: 1.3rem;">💻 Éditeur de Code</h2>
+                </div>
+                
+                <form method="post" id="codeForm">
+                    <div style="padding: 20px; background: rgba(0, 0, 0, 0.3); border-bottom: 1px solid rgba(255, 255, 255, 0.1); display: flex; gap: 15px; align-items: center;">
+                        <input type="text" 
+                               name="fileName" 
+                               placeholder="Nom du fichier (ex: main.cpp)"
+                               value="main.{{ combat.language|lower == 'c++' ? 'cpp' : (combat.language|lower == 'java' ? 'java' : 'py') }}"
+                               style="flex: 1; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 10px; padding: 12px 15px; color: #ffffff; font-family: 'Courier New', monospace;">
+                        
+                        <button type="submit" class="cta-button" style="border: none; cursor: pointer; padding: 12px 30px; white-space: nowrap;">
+                            📤 Soumettre
+                        </button>
+                    </div>
+
+                    <textarea name="code" 
+                              id="codeEditor" 
+                              style="width: 100%; height: 550px; background: #0a0a0a; color: #e0e0e0; border: none; padding: 20px; font-family: 'Courier New', monospace; font-size: 14px; line-height: 1.6; resize: none; tab-size: 4;"
+                              placeholder="// Écrivez votre code ici...">{% if submissions|length > 0 and submissions[0].code %}{{ submissions[0].code }}{% endif %}</textarea>
+                </form>
+                
+                <div style="padding: 20px; background: rgba(224, 163, 255, 0.05); border-top: 1px solid rgba(255, 255, 255, 0.1);">
+                    <h4 style="color: #e0a3ff; margin: 0 0 10px 0; font-size: 1rem;">💡 Conseils:</h4>
+                    <ul style="color: #d1d1d1; font-size: 0.9rem; margin: 0; padding-left: 20px;">
+                        <li>Testez votre code avant de le soumettre</li>
+                        <li>Commentez votre code pour une meilleure lisibilité</li>
+                        <li>L'IA analysera la qualité et l'optimisation</li>
+                        <li>Vous pouvez soumettre plusieurs fois</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Auto-save to localStorage
+const codeEditor = document.getElementById('codeEditor');
+const combatId = {{ combat.id }};
+const storageKey = `combat_${combatId}_code`;
+
+// Load saved code
+const savedCode = localStorage.getItem(storageKey);
+if (savedCode && !codeEditor.value) {
+    codeEditor.value = savedCode;
+}
+
+// Save on input
+codeEditor.addEventListener('input', function() {
+    localStorage.setItem(storageKey, this.value);
+});
+
+// Clear on submit
+document.getElementById('codeForm').addEventListener('submit', function() {
+    if (confirm('Êtes-vous sûr de vouloir soumettre ce code?')) {
+        localStorage.removeItem(storageKey);
+        return true;
+    }
+    return false;
+});
+
+// Tab key support
+codeEditor.addEventListener('keydown', function(e) {
+    if (e.key === 'Tab') {
+        e.preventDefault();
+        const start = this.selectionStart;
+        const end = this.selectionEnd;
+        this.value = this.value.substring(0, start) + '    ' + this.value.substring(end);
+        this.selectionStart = this.selectionEnd = start + 4;
+    }
+});
+</script>
+{% endblock %}
+

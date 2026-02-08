@@ -1,0 +1,95 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Créer un Combat{% endblock %}
+
+{% block body %}
+<div class="neural-background"></div>
+<div class="geometric-shapes">
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+</div>
+<div class="neural-lines">
+    <div class="neural-line"></div>
+    <div class="neural-line"></div>
+    <div class="neural-line"></div>
+</div>
+
+<div class="container" style="padding-top: 120px; padding-bottom: 80px;">
+    <div class="row justify-content-center">
+        <div class="col-md-9">
+            <div class="text-center mb-4">
+                <h1 class="section-title" style="font-size: 2.5rem; margin-bottom: 20px;">INITIALISATION</h1>
+            </div>
+            
+            <div class="glass-strong contact-form" style="padding: 40px;">
+                <form method="post">
+                    <div class="form-group mb-4">
+                        <label for="title" class="mb-2" style="color: #00ffff;">TITRE DU PROTOCOLE *</label>
+                        <input type="text" id="title" name="title" class="form-control" style="background: rgba(255,255,255,0.05); color: #fff; border: 1px solid rgba(255,255,255,0.2);" placeholder="Ex: Duel C++ - Algorithmes" required>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label for="description" class="mb-2" style="color: #e0a3ff;">DESCRIPTION *</label>
+                        <textarea id="description" name="description" class="form-control" style="background: rgba(255,255,255,0.05); color: #fff; border: 1px solid rgba(255,255,255,0.2);" rows="3" placeholder="Description de la mission..." required></textarea>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 form-group mb-4">
+                            <label for="language" class="mb-2" style="color: #ff69b4;">LANGAGE CIBLE *</label>
+                            <select id="language" name="language" class="form-control" 
+                                    style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.2); color: #fff;" required>
+                                <option value="" style="background: #000;">Sélectionner...</option>
+                                <option value="C++" style="background: #000;">C++</option>
+                                <option value="Java" style="background: #000;">Java</option>
+                                <option value="Python" style="background: #000;">Python</option>
+                                <option value="JavaScript" style="background: #000;">JavaScript</option>
+                                <option value="C#" style="background: #000;">C#</option>
+                                <option value="PHP" style="background: #000;">PHP</option>
+                            </select>
+                        </div>
+                        
+                        <div class="col-md-6 form-group mb-4">
+                            <label for="maxParticipants" class="mb-2" style="color: #ff69b4;">CAPACITÉ MAX *</label>
+                            <input type="number" id="maxParticipants" name="maxParticipants" class="form-control" style="background: rgba(255,255,255,0.05); color: #fff; border: 1px solid rgba(255,255,255,0.2);" value="2" min="2" max="10" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label for="projectSubject" class="mb-2" style="color: #00ffff;">SUJET DU PROJET *</label>
+                        <textarea id="projectSubject" name="projectSubject" class="form-control" style="background: rgba(255,255,255,0.05); color: #fff; border: 1px solid rgba(255,255,255,0.2);" rows="6" required 
+                                  placeholder="Détails techniques du projet à réaliser..."></textarea>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 form-group mb-4">
+                            <label for="startDate" class="mb-2">DÉBUT DU SCAN</label>
+                            <input type="datetime-local" id="startDate" name="startDate" class="form-control" style="background: rgba(255,255,255,0.05); color: #fff; border: 1px solid rgba(255,255,255,0.2); color-scheme: dark;" required>
+                        </div>
+
+                        <div class="col-md-6 form-group mb-4">
+                            <label for="endDate" class="mb-2">FIN DU SCAN (Optionnel)</label>
+                            <input type="datetime-local" id="endDate" name="endDate" class="form-control" style="background: rgba(255,255,255,0.05); color: #fff; border: 1px solid rgba(255,255,255,0.2); color-scheme: dark;">
+                        </div>
+                    </div>
+
+                    <div class="form-group mb-5">
+                        <label for="durationHours" class="mb-2">DURÉE LIMITE (Heures)</label>
+                        <input type="number" id="durationHours" name="durationHours" class="form-control" style="background: rgba(255,255,255,0.05); color: #fff; border: 1px solid rgba(255,255,255,0.2);" min="1" placeholder="Ex: 24">
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center">
+                        <a href="{{ path('combat_index') }}" class="cta-button secondary" style="text-decoration: none;">
+                            AVORTER
+                        </a>
+                        <button type="submit" class="submit-btn" style="width: auto; padding-left: 40px; padding-right: 40px;">
+                            LANCER LE PROTOCOLE
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

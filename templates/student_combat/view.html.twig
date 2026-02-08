@@ -1,0 +1,202 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ combat.title }}{% endblock %}
+
+{% block body %}
+<div class="neural-background"></div>
+<div class="geometric-shapes">
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+</div>
+
+<div style="padding: 140px 40px 80px; max-width: 1400px; margin: 0 auto;">
+    
+    <a href="{{ path('student_combat_list') }}" 
+       class="cta-button secondary" 
+       style="display: inline-block; text-decoration: none; margin-bottom: 40px;">
+        ← Retour aux combats
+    </a>
+
+    {% for message in app.flashes('success') %}
+        <div class="glass" style="padding: 20px; margin-bottom: 30px; border-color: rgba(34, 139, 34, 0.4); background: rgba(34, 139, 34, 0.1);">
+            {{ message }}
+        </div>
+    {% endfor %}
+
+    {% for message in app.flashes('error') %}
+        <div class="glass" style="padding: 20px; margin-bottom: 30px; border-color: rgba(255, 0, 0, 0.4); background: rgba(255, 0, 0, 0.1);">
+            {{ message }}
+        </div>
+    {% endfor %}
+
+    {% for message in app.flashes('warning') %}
+        <div class="glass" style="padding: 20px; margin-bottom: 30px; border-color: rgba(255, 165, 0, 0.4); background: rgba(255, 165, 0, 0.1);">
+            {{ message }}
+        </div>
+    {% endfor %}
+
+    <div style="display: grid; grid-template-columns: 1fr 400px; gap: 40px;">
+        
+        {# Left Column - Combat Details #}
+        <div>
+            <div class="glass-strong" style="padding: 40px; margin-bottom: 30px;">
+                <h1 style="color: #e0a3ff; margin-bottom: 20px; font-size: 2.5rem;">
+                    {{ combat.title }}
+                </h1>
+                
+                <div style="display: flex; gap: 12px; margin-bottom: 30px; flex-wrap: wrap;">
+                    <span style="background: linear-gradient(45deg, 
+                        {% if combat.status == 'pending' %}#ffd700, #ff8c00
+                        {% elseif combat.status == 'in_progress' %}#e0a3ff, #ff69b4
+                        {% elseif combat.status == 'completed' %}#34eb89, #228B22
+                        {% endif %}); 
+                        color: #000; padding: 8px 16px; border-radius: 20px; font-weight: 600;">
+                        {{ combat.status|upper }}
+                    </span>
+                    <span style="background: linear-gradient(45deg, #e0a3ff, #ff69b4); color: #000; padding: 8px 16px; border-radius: 20px; font-weight: 600;">
+                        {{ combat.language }}
+                    </span>
+                </div>
+
+                <h3 style="color: #ffffff; margin: 30px 0 15px;">Description</h3>
+                <p style="color: #d1d1d1; line-height: 1.7;">{{ combat.description }}</p>
+
+                <h3 style="color: #ffffff; margin: 30px 0 15px;">Sujet du Projet</h3>
+                <div class="glass" style="padding: 25px; background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(224, 163, 255, 0.2);">
+                    <pre style="color: #d1d1d1; white-space: pre-wrap; margin: 0; font-family: 'Courier New', monospace; line-height: 1.6;">{{ combat.projectSubject }}</pre>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 30px;">
+                    <div>
+                        <strong style="color: #e0a3ff;">📅 Début:</strong>
+                        <br>
+                        <span style="color: #d1d1d1;">{{ combat.startDate|date('d/m/Y à H:i') }}</span>
+                    </div>
+                    {% if combat.endDate %}
+                        <div>
+                            <strong style="color: #e0a3ff;">📅 Fin:</strong>
+                            <br>
+                            <span style="color: #d1d1d1;">{{ combat.endDate|date('d/m/Y à H:i') }}</span>
+                        </div>
+                    {% endif %}
+                </div>
+
+                {% if combat.durationHours %}
+                    <div style="margin-top: 15px;">
+                        <strong style="color: #e0a3ff;">⏱️ Durée:</strong> 
+                        <span style="color: #d1d1d1;">{{ combat.durationHours }} heures</span>
+                    </div>
+                {% endif %}
+            </div>
+
+            {# If user is participant #}
+            {% if isParticipant %}
+                <div class="glass" style="padding: 30px; border-color: rgba(34, 139, 34, 0.4); background: linear-gradient(135deg, rgba(34, 139, 34, 0.1), rgba(52, 235, 137, 0.05));">
+                    <h3 style="color: #34eb89; margin: 0 0 20px 0; font-size: 1.5rem;">
+                        ✅ Vous participez à ce combat
+                    </h3>
+                    <p style="color: #d1d1d1; margin-bottom: 15px;">
+                        <strong>Statut:</strong> 
+                        <span style="background: 
+                            {% if userParticipant.status == 'joined' %}linear-gradient(45deg, #3498db, #2980b9)
+                            {% elseif userParticipant.status == 'submitted' %}linear-gradient(45deg, #ffd700, #ff8c00)
+                            {% elseif userParticipant.status == 'evaluated' %}linear-gradient(45deg, #34eb89, #228B22)
+                            {% endif %}; 
+                            color: #000; padding: 4px 12px; border-radius: 15px; font-weight: 600;">
+                            {{ userParticipant.status }}
+                        </span>
+                    </p>
+
+                    {% if userParticipant.score is not null %}
+                        <p style="color: #d1d1d1; margin-bottom: 20px;">
+                            <strong>Score:</strong> {{ userParticipant.score }}/100
+                        </p>
+                    {% endif %}
+
+                    <a href="{{ path('student_combat_arena', {'id': combat.id}) }}" 
+                       class="cta-button" 
+                       style="display: inline-block; text-decoration: none;">
+                        Aller à l'arène de code →
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+
+        {# Right Column - Participants & Actions #}
+        <div>
+            {# Participants #}
+            <div class="glass-strong" style="padding: 30px; margin-bottom: 30px;">
+                <h3 style="color: #ffffff; margin: 0 0 20px 0; display: flex; align-items: center; justify-content: space-between;">
+                    <span>👥 Participants</span>
+                    <span style="background: rgba(255, 255, 255, 0.1); padding: 6px 14px; border-radius: 20px; font-size: 0.9rem;">
+                        {{ combat.participants|length }}/{{ combat.maxParticipants }}
+                    </span>
+                </h3>
+                
+                {% if combat.participants|length > 0 %}
+                    <div style="display: flex; flex-direction: column; gap: 12px;">
+                        {% for participant in combat.participants %}
+                            <div class="glass" style="padding: 15px; display: flex; justify-content: space-between; align-items: center;">
+                                <div>
+                                    <strong style="color: #ffffff;">
+                                        {% if participant.userId == 1 %}
+                                            Vous
+                                        {% else %}
+                                            Utilisateur #{{ participant.userId }}
+                                        {% endif %}
+                                    </strong>
+                                    <br>
+                                    <small style="color: #999;">
+                                        {{ participant.joinedAt|date('d/m/Y H:i') }}
+                                    </small>
+                                </div>
+                                <span style="background: 
+                                    {% if participant.status == 'joined' %}linear-gradient(45deg, #3498db, #2980b9)
+                                    {% elseif participant.status == 'submitted' %}linear-gradient(45deg, #ffd700, #ff8c00)
+                                    {% elseif participant.status == 'evaluated' %}linear-gradient(45deg, #34eb89, #228B22)
+                                    {% endif %}; 
+                                    color: #000; padding: 4px 12px; border-radius: 15px; font-size: 0.8rem; font-weight: 600;">
+                                    {{ participant.status }}
+                                </span>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p style="color: #999; text-align: center; margin: 20px 0;">
+                        Aucun participant pour le moment
+                    </p>
+                {% endif %}
+            </div>
+
+            {# Join Button #}
+            {% if not isParticipant and combat.status == 'pending' %}
+                <div class="glass" style="padding: 30px; text-align: center; border-color: rgba(255, 215, 0, 0.3); background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 140, 0, 0.05));">
+                    <h3 style="color: #ffd700; margin: 0 0 15px 0;">Prêt à relever le défi?</h3>
+                    <p style="color: #d1d1d1; margin-bottom: 20px;">
+                        Rejoignez ce combat et montrez vos compétences en {{ combat.language }}!
+                    </p>
+                    <form method="post" action="{{ path('student_combat_join', {'id': combat.id}) }}">
+                        <button type="submit" class="cta-button" style="width: 100%; background: linear-gradient(45deg, #ffd700, #ff8c00); border: none; cursor: pointer; font-size: 1rem;">
+                            🎯 Rejoindre le Combat
+                        </button>
+                    </form>
+                </div>
+            {% endif %}
+
+            {# Leaderboard link #}
+            {% if combat.status == 'completed' %}
+                <div class="glass" style="padding: 30px; text-align: center; border-color: rgba(52, 235, 137, 0.3);">
+                    <h3 style="color: #34eb89; margin: 0 0 15px 0;">Combat terminé!</h3>
+                    <a href="{{ path('student_combat_leaderboard', {'id': combat.id}) }}" 
+                       class="cta-button" 
+                       style="display: block; text-decoration: none; background: linear-gradient(45deg, #34eb89, #228B22);">
+                        🏆 Voir le classement
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

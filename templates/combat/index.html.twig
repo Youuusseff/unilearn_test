@@ -1,0 +1,98 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des Combats{% endblock %}
+
+{% block body %}
+<div class="neural-background"></div>
+<div class="geometric-shapes">
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+</div>
+<div class="neural-lines">
+    <div class="neural-line"></div>
+    <div class="neural-line"></div>
+    <div class="neural-line"></div>
+</div>
+
+<div class="container" style="padding-top: 120px; padding-bottom: 80px;">
+    
+    <div class="text-center mb-5 hero-content" style="margin-top: 0; padding: 0;">
+        <span class="hero-subtitle">ARENA</span>
+        <h1 class="section-title mb-4">Liste des Combats</h1>
+        <div class="cta-buttons">
+            <a href="{{ path('combat_new') }}" class="cta-button">
+                NOUVEAU COMBAT
+            </a>
+        </div>
+    </div>
+
+    {% for message in app.flashes('success') %}
+        <div class="glass mb-4 text-center" style="padding: 15px; border: 1px solid #00ff00; color: #00ff00; background: rgba(0, 255, 0, 0.1);">
+            {{ message }}
+        </div>
+    {% endfor %}
+
+    <div class="row">
+        {% for combat in combats %}
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="glass h-100 p-4 position-relative hover-scale" style="transition: transform 0.3s ease;">
+                    
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <h5 class="text-white font-weight-bold" style="text-shadow: 0 0 10px rgba(224, 163, 255, 0.4);">
+                            {{ combat.title }}
+                        </h5>
+                        <span class="badge" 
+                              style="padding: 8px 12px; border-radius: 8px; backdrop-filter: blur(5px);
+                              {% if combat.status == 'pending' %}background: rgba(255, 193, 7, 0.2); color: #ffc107; border: 1px solid rgba(255, 193, 7, 0.4);
+                              {% elseif combat.status == 'in_progress' %}background: rgba(0, 255, 255, 0.2); color: #00ffff; border: 1px solid rgba(0, 255, 255, 0.4);
+                              {% elseif combat.status == 'completed' %}background: rgba(0, 255, 128, 0.2); color: #00ff80; border: 1px solid rgba(0, 255, 128, 0.4);
+                              {% else %}background: rgba(128, 128, 128, 0.2); color: #ccc; border: 1px solid rgba(128, 128, 128, 0.4);
+                              {% endif %}">
+                            {{ combat.status|upper }}
+                        </span>
+                    </div>
+
+                    <div class="mb-4">
+                        <p class="mb-1" style="color: #e0a3ff;">
+                            <i class="fas fa-code me-2"></i> {{ combat.language }}
+                        </p>
+                        <p class="mb-1 text-muted">
+                            <i class="fas fa-users me-2"></i> {{ combat.participants|length }} / {{ combat.maxParticipants }} Joueurs
+                        </p>
+                        <p class="mb-1 text-muted">
+                            <i class="fas fa-clock me-2"></i> {{ combat.startDate|date('d/m/Y H:i') }}
+                        </p>
+                        {% if combat.durationHours %}
+                            <p class="mb-1 text-muted">
+                                <i class="fas fa-hourglass-half me-2"></i> {{ combat.durationHours }}h
+                            </p>
+                        {% endif %}
+                        <div class="mt-3 p-3" style="background: rgba(0,0,0,0.3); border-radius: 10px; font-size: 0.9em; color: #ccc;">
+                            {{ combat.description|slice(0, 100) }}...
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-2 mt-auto">
+                        <a href="{{ path('combat_show', {'id': combat.id}) }}" class="cta-button secondary py-2 px-3 w-50 text-center" style="font-size: 0.8rem; text-decoration: none;">
+                            VOIR
+                        </a>
+                        <a href="{{ path('combat_edit', {'id': combat.id}) }}" class="cta-button py-2 px-3 w-50 text-center" style="font-size: 0.8rem; background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05)); border: 1px solid rgba(255,255,255,0.2); text-decoration: none;">
+                            EDITER
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="col-12 text-center">
+                <div class="glass p-5">
+                    <h3 style="color: #00ffff;">Aucun combat détecté</h3>
+                    <p class="text-muted mb-4">La matrice est vide. Initialisez un nouveau protocole.</p>
+                    <a href="{{ path('combat_new') }}" class="cta-button" style="text-decoration: none;">Initialiser Combat</a>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

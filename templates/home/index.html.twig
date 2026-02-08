@@ -1,0 +1,339 @@
+{# templates/home/index.html.twig #}
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil - UniLearn{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+{% endblock %}
+
+{% block body %}
+    {# Epic Neural Background #}
+    <div class="neural-background"></div>
+
+    {# Floating Geometric Shapes #}
+    <div class="geometric-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+
+    {# Neural Network Lines #}
+    <div class="neural-lines">
+        <div class="neural-line"></div>
+        <div class="neural-line"></div>
+        <div class="neural-line"></div>
+    </div>
+
+    {# Header #}
+    <header class="glass">
+        <nav>
+            <a href="{{ path('app_home') }}" class="logo">
+                <svg class="logo-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#e0a3ff"/>
+                            <stop offset="50%" style="stop-color:#ff69b4"/>
+                            <stop offset="100%" style="stop-color:#9370db"/>
+                        </linearGradient>
+                    </defs>
+
+                    <circle cx="50" cy="30" r="8" fill="url(#logoGradient)" opacity="0.8">
+                        <animate attributeName="opacity" values="0.8;1;0.8" dur="2s" repeatCount="indefinite"/>
+                    </circle>
+                    <circle cx="30" cy="60" r="6" fill="url(#logoGradient)" opacity="0.6">
+                        <animate attributeName="opacity" values="0.6;1;0.6" dur="2.5s" repeatCount="indefinite"/>
+                    </circle>
+                    <circle cx="70" cy="65" r="7" fill="url(#logoGradient)" opacity="0.7">
+                        <animate attributeName="opacity" values="0.7;1;0.7" dur="1.8s" repeatCount="indefinite"/>
+                    </circle>
+
+                    <line x1="50" y1="30" x2="30" y2="60" stroke="url(#logoGradient)" stroke-width="2" opacity="0.6">
+                        <animate attributeName="opacity" values="0.6;1;0.6" dur="3s" repeatCount="indefinite"/>
+                    </line>
+                    <line x1="50" y1="30" x2="70" y2="65" stroke="url(#logoGradient)" stroke-width="2" opacity="0.6">
+                        <animate attributeName="opacity" values="0.6;1;0.6" dur="2.2s" repeatCount="indefinite"/>
+                    </line>
+                    <line x1="30" y1="60" x2="70" y2="65" stroke="url(#logoGradient)" stroke-width="2" opacity="0.6">
+                        <animate attributeName="opacity" values="0.6;1;0.6" dur="2.8s" repeatCount="indefinite"/>
+                    </line>
+                </svg>
+                UNILEARN
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a class="active" href="#features">Cours</a></li>
+                <li><a href="#showcase">Quiz</a></li>
+                <li><a href="#showcase">Combat</a></li>
+                <li><a href="#timeline">Réclamation</a></li>
+                <li><a href="#contact">Forum</a></li>
+                {#<li><a href="{{ path('app_login') }}">Login</a></li>#}
+            </ul>
+
+            <div class="mobile-menu-toggle" aria-label="Menu">
+                <div class="hamburger-line"></div>
+                <div class="hamburger-line"></div>
+                <div class="hamburger-line"></div>
+            </div>
+        </nav>
+
+        <div class="mobile-nav">
+            <a href="#home">home</a>
+            <a href="#features">Cours</a>
+        </div>
+    </header>
+
+    {# Hero #}
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-subtitle">Welcome to the Future</div>
+            <h1>UNILEARN</h1>
+
+            <div class="hero-description">
+                <p>
+                    UniLearn est une plateforme web universitaire qui regroupe les cours, les quiz et le suivi des étudiants
+                    dans un seul espace, afin de rendre l'apprentissage plus simple, organisé et motivant.
+                </p>
+            </div>
+
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <span class="hero-stat-number">99.9%</span>
+                    <span class="hero-stat-label">Neural Sync Rate</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number">∞</span>
+                    <span class="hero-stat-label">Processing Power</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number">0.001</span>
+                    <span class="hero-stat-label">Latency (ms)</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number">24/7</span>
+                    <span class="hero-stat-label">Neural Access</span>
+                </div>
+            </div>
+
+            <div class="cta-buttons">
+                <a href="#features" class="cta-button">Initialize Neural Link</a>
+                <a href="#showcase" class="cta-button secondary">Explore Matrix</a>
+            </div>
+        </div>
+    </section>
+
+    {# Features #}
+    <section class="features" id="features">
+        <div class="features-container">
+            <h2 class="section-title">QUANTUM CAPABILITIES</h2>
+
+            <div class="diagonal-grid">
+                {# ROW 1 #}
+                <div class="feature-row">
+                    <div class="feature-content glass">
+                        <div class="feature-icon">🧠</div>
+                        <h3>Neural Processing</h3>
+                        <p>Interface intelligente, expérience personnalisée, recommandations et suivi des progrès.</p>
+                    </div>
+
+                    <div class="feature-visual glass feature-visual-img"
+                         style="background-image: url('{{ asset('images/neural.png') }}');">
+                    </div>
+                </div>
+
+                {# ROW 2 #}
+                <div class="feature-row">
+                    <div class="feature-content glass">
+                        <div class="feature-icon">⚡</div>
+                        <h3>Quantum Speed</h3>
+                        <p>Accès rapide aux cours, ressources et quiz avec une navigation fluide et responsive.</p>
+                    </div>
+
+                    <div class="feature-visual glass feature-visual-img"
+                         style="background-image: url('{{ asset('images/education.png') }}');">
+                    </div>
+                </div>
+
+                {# ROW 3 #}
+                <div class="feature-row">
+                    <div class="feature-content glass">
+                        <div class="feature-icon">🌐</div>
+                        <h3>Dimensional Sync</h3>
+                        <p>Centralisation des modules : cours, quiz, réclamations, forum, et suivi étudiant.</p>
+                    </div>
+
+                    <div class="feature-visual glass feature-visual-img"
+                         style="background-image: url('{{ asset('images/world.png') }}');">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {# Showcase #}
+    <section class="showcase" id="showcase">
+        <h2 class="section-title">MATRIX PROTOCOLS</h2>
+
+        <div class="hexagon-container">
+            <div class="hexagon">
+                <div class="hexagon-inner glass">
+                    <div class="hexagon-icon">📚</div>
+                    <h4>Cours</h4>
+                    <p>Accès aux cours et supports</p>
+                </div>
+            </div>
+
+            <div class="hexagon">
+                <div class="hexagon-inner glass">
+                    <div class="hexagon-icon">📝</div>
+                    <h4>Quiz</h4>
+                    <p>Tests et évaluations</p>
+                </div>
+            </div>
+
+            <div class="hexagon">
+                <div class="hexagon-inner glass">
+                    <div class="hexagon-icon">⚔️</div>
+                    <h4>Combat</h4>
+                    <p>Challenges & gamification</p>
+                </div>
+            </div>
+
+            <div class="hexagon">
+                <div class="hexagon-inner glass">
+                    <div class="hexagon-icon">📩</div>
+                    <h4>Réclamation</h4>
+                    <p>Suivi des demandes</p>
+                </div>
+            </div>
+
+            <div class="hexagon">
+                <div class="hexagon-inner glass">
+                    <div class="hexagon-icon">💬</div>
+                    <h4>Forum</h4>
+                    <p>Échange entre étudiants</p>
+                </div>
+            </div>
+
+            <div class="hexagon">
+                <div class="hexagon-inner glass">
+                    <div class="hexagon-icon">🔐</div>
+                    <h4>Login</h4>
+                    <p>Connexion & sécurité</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {# Timeline #}
+    <section class="timeline" id="timeline">
+        <h2 class="section-title">EVOLUTION TIMELINE</h2>
+
+        <div class="timeline-container">
+            <div class="timeline-line"></div>
+
+            <div class="timeline-item">
+                <div class="timeline-content glass">
+                    <div class="timeline-year">2024</div>
+                    <h4>Genesis</h4>
+                    <p>Début du projet UniLearn : base Symfony + structure Front/Back.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content glass">
+                    <div class="timeline-year">2025</div>
+                    <h4>Modules</h4>
+                    <p>Ajout des cours, quiz, et intégration de l'interface moderne.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content glass">
+                    <div class="timeline-year">2026</div>
+                    <h4>Stabilisation</h4>
+                    <p>Optimisation, sécurité, gestion utilisateurs, et performance.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content glass">
+                    <div class="timeline-year">2027</div>
+                    <h4>Expansion</h4>
+                    <p>Forum avancé, combats, et fonctionnalités intelligentes.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+        </div>
+    </section>
+
+    {# Contact #}
+    <section class="contact" id="contact">
+        <div class="contact-container">
+            <div class="contact-info glass">
+                <h3>ESTABLISH CONNECTION</h3>
+                <p>Contactez-nous pour toute question, suggestion ou demande.</p>
+
+                <div class="social-links">
+                    <a href="#" class="glass">📡</a>
+                    <a href="#" class="glass">🌐</a>
+                    <a href="#" class="glass">💬</a>
+                    <a href="#" class="glass">📨</a>
+                </div>
+            </div>
+
+            {#<div class="contact-form glass">
+                {{ form_start(contact_form) }}
+                    <div class="form-group">
+                        {{ form_widget(contact_form.nom, {'attr': {'placeholder': 'Nom'}}) }}
+                    </div>
+                    <div class="form-group">
+                        {{ form_widget(contact_form.email, {'attr': {'placeholder': 'Email'}}) }}
+                    </div>
+                    <div class="form-group">
+                        {{ form_widget(contact_form.sujet, {'attr': {'placeholder': 'Sujet'}}) }}
+                    </div>
+                    <div class="form-group">
+                        {{ form_widget(contact_form.message, {'attr': {'placeholder': 'Message', 'rows': 5}}) }}
+                    </div>
+                    <button type="submit" class="submit-btn">ENVOYER</button>
+                {{ form_end(contact_form) }}
+            </div>#}
+        </div>
+    </section>
+
+    {# Footer #}
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#features">Cours</a>
+                <a href="#showcase">Quiz</a>
+                <a href="#timeline">Réclamation</a>
+                <a href="#contact">Contact</a>
+                {#<a href="{{ path('app_privacy') }}">Privacy Policy</a>
+                <a href="{{ path('app_terms') }}">Terms</a>#}
+                <a href="https://github.com/yourproject" target="_blank" rel="noopener">GitHub</a>
+            </div>
+
+            <div class="footer-copyright">
+                <p>&copy; {{ "now"|date("Y") }} UniLearn. All rights reserved.</p>
+            </div>
+
+            <div class="footer-design">
+                Design: <a href="https://templatemo.com" target="_blank" rel="nofollow noopener">TemplateMo</a>
+            </div>
+        </div>
+    </footer>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script src="{{ asset('js/app.js') }}"></script>
+{% endblock %}
